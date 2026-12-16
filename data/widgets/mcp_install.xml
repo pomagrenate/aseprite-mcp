@@ -1,0 +1,22 @@
+<!-- Aseprite -->
+<!-- Copyright (C) 2026  Igara Studio S.A. -->
+<gui i18nwarnings="false">
+<window id="mcp_install" text="@.title">
+  <vbox>
+    <label text="@.server_executable" />
+    <label id="server_path" text="" />
+    <separator text="@.scope" left="true" horizontal="true" />
+    <radio id="scope_project" text="@.scope_project" group="1" />
+    <radio id="scope_user" text="@.scope_user" group="1" />
+    <label text="@.project_dir" />
+    <label id="project_dir" text="" />
+    <separator horizontal="true" />
+    <label id="status" text="" />
+    <hbox>
+      <boxfiller />
+      <button text="@.install" id="install" magnet="true" minwidth="80" />
+      <button text="@general.close" closewindow="true" />
+    </hbox>
+  </vbox>
+</window>
+</gui>

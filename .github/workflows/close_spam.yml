@@ -1,0 +1,21 @@
+name: Close Spam PR
+on:
+  pull_request_target:
+    types: [opened, reopened]
+    paths:
+      - '.github/workflows/**'
+    branches-ignore:
+      - 'ci'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+    - name: Close Pull
+      run: gh pr close $PR --comment "We do not accept PRs to modify GitHub actions. Contact david@igara.com directly with patches for this."
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        PR: ${{ github.event.pull_request.number }}
